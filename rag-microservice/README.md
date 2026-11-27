@@ -54,7 +54,7 @@ The default `VECTOR_STORE=chroma` keeps local development unchanged. To use [Qdr
 
 ```dotenv
 VECTOR_STORE=qdrant
-QDRANT_URL=https://your-cluster-url
+QDRANT_URL=https://2c15222f-aded-4b18-ad91-4cf046c9cf8a.us-east-1-1.aws.cloud.qdrant.io
 QDRANT_API_KEY=your-qdrant-api-key
 QDRANT_COLLECTION_NAME=rag_documents
 ```
@@ -69,17 +69,17 @@ The backend Dockerfile runs the FastAPI service on port `8000`. Deploy the backe
 
 ```text
 VECTOR_STORE=qdrant
-QDRANT_URL=<your Qdrant cluster URL>
-QDRANT_API_KEY=<a newly issued Qdrant API key>
+QDRANT_URL=https://2c15222f-aded-4b18-ad91-4cf046c9cf8a.us-east-1-1.aws.cloud.qdrant.io
+QDRANT_API_KEY=<set securely in the Render dashboard>
 QDRANT_COLLECTION_NAME=rag_documents
-GROQ_API_KEY=<your Groq API key>
+GROQ_API_KEY=<set securely in the Render dashboard>
 JWT_SECRET_KEY=<a random secret of at least 32 characters>
 AUTH_DB_PATH=/var/data/auth.db
 ```
 
 Attach a persistent Render disk mounted at `/var/data` for SQLite account data. Without persistent storage, user accounts are lost when the service's filesystem is replaced. Set the Render service port to `8000`. Keep API keys and JWT secrets in Render's environment settings, never in source control. Re-ingest documents after moving from Chroma; existing local vectors are not copied to Qdrant.
 
-Deploy the Streamlit frontend repository separately to Streamlit Community Cloud, selecting `frontend.py` as the app file. The backend exposes authenticated `/verify` and `/followup` endpoints for claim checks and evidence-based follow-up questions. In the app's **Settings → Secrets**, set:
+Deploy the Streamlit frontend repository ([Rag-Microservice-Frontend-](https://github.com/yashbroyadav2506-commits/Rag-Microservice-Frontend-)) separately to Streamlit Community Cloud, selecting `frontend.py` as the app file. The backend exposes authenticated `/verify` and `/followup` endpoints for claim checks and evidence-based follow-up questions. In the app's **Settings → Secrets**, set:
 
 ```toml
 BACKEND_URL = "https://<your-render-service>.onrender.com"
