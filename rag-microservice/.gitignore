@@ -1,0 +1,15 @@
+# Environment variables
+.env
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Database & Data
+chroma_db/
+temp_*.pdf
+temp_*.txt
+temp_*.docx
+temp_*.csv
+users.db
